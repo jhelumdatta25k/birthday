@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Birthday Mammam 🎂</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f0f1a;
+      color: white;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    #page1 {
+      display: flex;
+      padding: 20px;
+    }
+
+    /* PHOTO */
+    .photo-wrapper {
+      padding: 6px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    }
+
+    .mom-photo {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #111;
+    }
+
+    .title {
+      font-size: 20px;
+      margin-top: 10px;
+      background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .messages {
+      font-size: 13px;
+      margin-top: 10px;
+      line-height: 1.5;
+      padding: 0 10px;
+    }
+
+    .btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      color: white;
+      font-size: 15px;
+    }
+
+    .click-text {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #ffb3b3;
+    }
+
+    /* HEARTS */
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4b6e;
+      font-size: 16px;
+      animation: floatHeart 8s linear infinite;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(100vh); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* PAGE 2 */
+    #page2 {
+      display: none;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      padding: 10px;
+      background: #1a1a2e;
+      width: 100%;
+    }
+
+    .header h2 {
+      flex: 1;
+      text-align: center;
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 18px;
+    }
+
+    /* FLOATING PHOTOS */
+    #floating-gallery {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .photo-card {
+      position: absolute;
+      width: 90px;
+      text-align: center;
+      opacity: 0;
+      animation: cinematicFloat 9s ease forwards;
+    }
+
+    .photo-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .photo-card p {
+      font-size: 11px;
+      margin-top: 3px;
+      color: #ffb3b3;
+    }
+
+    @keyframes cinematicFloat {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      20% { opacity: 1; transform: translateY(60vh) scale(1); }
+      50% { transform: translateY(30vh) scale(1.05); }
+      100% { transform: translateY(-120px); opacity: 0; }
+    }
+
+    /* FULLSCREEN VIEW */
+    #viewer {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    #viewer img {
+      width: 95%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" src="happy.mp3"></audio>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <div class="hearts" id="hearts1"></div>
+
+  <div class="photo-wrapper">
+    <img src="mom1.jpg" class="mom-photo">
+  </div>
+
+  <h1 class="title">🎂 Happy Birthday Mammam 💖</h1>
+
+  <div class="messages">
+    <p>❤️ Happy Birthday Mammam ❤️</p>
+    <p>You are my strength, my home, my everything 🏡✨</p>
+    <p>I will always need you 🤍</p>
+    <p>Stay happy always 😊</p>
+    <p>Love you forever 💕</p>
+  </div>
+
+  <p class="click-text">👇 Click below to see memories 👇</p>
+  <button class="btn" onclick="startAndGo()">💝 Click on it 💝</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="hearts" id="hearts2"></div>
+
+  <div class="header">
+    <button class="back-btn" onclick="goBack()">⬅</button>
+    <h2>Memories 💖</h2>
+  </div>
+
+  <div id="floating-gallery"></div>
+
+  <div id="viewer" onclick="closeViewer()">
+    <img id="viewer-img">
+  </div>
+</div>
+
+<script>
+  const images = [
+    {src:"mom10.jpg", text:"Your smile is my happiness 💖"},
+    {src:"mom2.jpg", text:"The most beautiful soul 🌸"},
+    {src:"mom3.jpg", text:"Every moment with you ✨"},
+    {src:"mom4.jpg", text:"My home and peace 🏡"},
+    {src:"mom5.jpg", text:"Forever my strength 💕"},
+    {src:"mom6.jpg", text:"Pure love ❤️"},
+    {src:"mom7.jpg", text:"My favorite person 😊"},
+    {src:"mom8.jpg", text:"Smiles that shine ✨"},
+    {src:"mom9.jpg", text:"Love you endlessly 💖"}
+  ];
+
+  function startAndGo() {
+    let music = document.getElementById("music");
+    music.currentTime = 0;
+    music.play();
+
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "flex";
+
+    showImages();
+  }
+
+  function showImages() {
+    const container = document.getElementById("floating-gallery");
+    container.innerHTML = "";
+
+    images.forEach((item, index) => {
+      setTimeout(() => {
+        let box = document.createElement("div");
+        box.className = "photo-card";
+
+        box.style.left = Math.random() * 80 + "vw";
+
+        box.innerHTML = `
+          <img src="${item.src}" onclick="openViewer('${item.src}')">
+          <p>${item.text}</p>
+        `;
+
+        container.appendChild(box);
+      }, index * 1200);
+    });
+  }
+
+  function openViewer(src) {
+    document.getElementById("viewer").style.display = "flex";
+    document.getElementById("viewer-img").src = src;
+  }
+
+  function closeViewer() {
+    document.getElementById("viewer").style.display = "none";
+  }
+
+  function goBack() {
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("page1").style.display = "flex";
+  }
+
+  function createHearts(containerId) {
+    const container = document.getElementById(containerId);
+
+    setInterval(() => {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 10 + 12) + "px";
+
+      container.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }, 400);
+  }
+
+  createHearts("hearts1");
+  createHearts("hearts2");
+</script>
+
+</body>
+</html>
